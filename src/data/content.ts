@@ -565,7 +565,7 @@ export const copy: Record<Lang, Copy> = {
     },
     skills: {
       kicker: 'Keahlian',
-      title: 'Yang saya pakai sehari-hari',
+      title: 'Technical Skills',
       intro: 'Stack yang saya gunakan setiap hari dan domain yang paling saya kuasai.',
       groups: [
         { label: 'Bahasa & Framework', items: stackPool.languages },
@@ -577,7 +577,7 @@ export const copy: Record<Lang, Copy> = {
     },
     education: {
       kicker: 'Pendidikan',
-      title: 'Belajar tidak pernah berhenti',
+      title: 'Pendidikan',
       items: [
         {
           degree: 'S1 Teknologi Informasi',
