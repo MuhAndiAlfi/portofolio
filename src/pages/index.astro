@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Projects from '../components/Projects.astro';
+import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
+import Education from '../components/Education.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { copy } from '../data/content';
+
+const langs = ['en', 'id'] as const;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Muhammad Andi Alfiansyah',
+  jobTitle: 'Tech Lead | Full-Stack Developer',
+  email: 'mailto:m.alfiansyah.a26@gmail.com',
+  telephone: '+62 896 7271 7195',
+  address: { '@type': 'PostalAddress', addressLocality: 'Bandung', addressCountry: 'ID' },
+  knowsAbout: [
+    'ASP.NET MVC',
+    'C#',
+    'Entity Framework',
+    'SQL Server',
+    'REST API',
+    'Laravel',
+    'React.js',
+  ],
+};
+---
+
+<Layout title={copy.en.meta.title} description={copy.en.meta.description}>
+  <Header />
+
+  <main>
+    {
+      langs.map((lang) => (
+        <div data-lang-block={lang}>
+          <Hero lang={lang} />
+          <About lang={lang} />
+          <Projects lang={lang} />
+          <Experience lang={lang} />
+          <Skills lang={lang} />
+          <Education lang={lang} />
+          <Contact lang={lang} />
+        </div>
+      ))
+    }
+  </main>
+
+  <Footer />
+
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+  <script>
+    /* scroll reveal */
+    const items = document.querySelectorAll<HTMLElement>('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      items.forEach((item) => observer.observe(item));
+    } else {
+      items.forEach((item) => item.classList.add('is-visible'));
+    }
+
+    /* copy email */
+    const copyBtn = document.getElementById('copy-email');
+    copyBtn?.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || '';
+      const label = copyBtn.dataset.label || 'Copied';
+      const text = copyBtn.querySelector('[data-copy-text]');
+      if (!text) return;
+      const original = text.textContent;
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (e) {
+        return;
+      }
+      text.textContent = label;
+      copyBtn.classList.add('!border-emerald-500/50', '!text-emerald-300');
+      setTimeout(() => {
+        text.textContent = original;
+        copyBtn.classList.remove('!border-emerald-500/50', '!text-emerald-300');
+      }, 1800);
+    });
+  </script>
+</Layout>

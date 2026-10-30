@@ -1,0 +1,162 @@
+---
+import { copy, profile } from '../data/content';
+
+const nav = [
+  { href: '#about', en: copy.en.nav.about, id: copy.id.nav.about },
+  { href: '#projects', en: copy.en.nav.projects, id: copy.id.nav.projects },
+  { href: '#experience', en: copy.en.nav.experience, id: copy.id.nav.experience },
+  { href: '#skills', en: copy.en.nav.skills, id: copy.id.nav.skills },
+  { href: '#contact', en: copy.en.nav.contact, id: copy.id.nav.contact },
+];
+---
+
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
+  <div class="container-x">
+    <div class="flex h-16 items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5" aria-label={profile.name}>
+        <span
+          class="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 font-mono text-xs font-bold text-white shadow-lg shadow-blue-500/25"
+          >MA</span
+        >
+        <span class="hidden text-sm font-semibold tracking-tight text-slate-200 sm:block">
+          Andi Alfiansyah
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+        {
+          nav.map((item) => (
+            <a
+              href={item.href}
+              class="rounded-lg px-3 py-2 text-sm text-slate-400 transition-colors hover:text-slate-100"
+            >
+              <span class="i18n-en">{item.en}</span>
+              <span class="i18n-id">{item.id}</span>
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div
+          class="flex items-center rounded-full border border-line bg-ink-900/70 p-0.5"
+          role="group"
+          aria-label="Language"
+        >
+          <button
+            type="button"
+            data-set-lang="en"
+            class="lang-btn rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide transition-colors"
+            >EN</button
+          >
+          <button
+            type="button"
+            data-set-lang="id"
+            class="lang-btn rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide transition-colors"
+            >ID</button
+          >
+        </div>
+
+        <span class="hidden sm:block">
+          <a href={profile.cv} class="btn btn-ghost !px-3 !py-1.5 !text-xs" download>
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round"></path>
+            </svg>
+            <span class="i18n-en">{copy.en.nav.cv}</span>
+            <span class="i18n-id">{copy.id.nav.cv}</span>
+          </a>
+        </span>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="grid h-9 w-9 place-items-center rounded-lg border border-line bg-ink-900/70 text-slate-300 md:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Menu"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-ink-950/95 backdrop-blur-xl md:hidden">
+    <nav class="container-x flex flex-col py-3" aria-label="Mobile">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="rounded-lg px-3 py-2.5 text-sm text-slate-300 transition-colors hover:bg-ink-800 hover:text-white"
+          >
+            <span class="i18n-en">{item.en}</span>
+            <span class="i18n-id">{item.id}</span>
+          </a>
+        ))
+      }
+      <a href={profile.cv} download class="btn btn-primary mt-2 w-full">
+        <span class="i18n-en">{copy.en.nav.cv}</span>
+        <span class="i18n-id">{copy.id.nav.cv}</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const toggle = document.getElementById('menu-toggle')!;
+
+  const onScroll = () => {
+    if (window.scrollY > 12) {
+      header.classList.add('border-b', 'border-line', 'bg-ink-950/80', 'backdrop-blur-xl');
+    } else {
+      header.classList.remove('border-b', 'border-line', 'bg-ink-950/80', 'backdrop-blur-xl');
+    }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  menu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* language switch */
+  const applyLang = (lang: string) => {
+    document.documentElement.dataset.lang = lang;
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem('portfolio-lang', lang);
+    } catch (e) {}
+    document.querySelectorAll<HTMLButtonElement>('.lang-btn').forEach((btn) => {
+      const active = btn.dataset.setLang === lang;
+      btn.classList.toggle('bg-blue-500/90', active);
+      btn.classList.toggle('text-white', active);
+      btn.classList.toggle('text-slate-400', !active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    const title = document.querySelector('title');
+    if (title) {
+      title.textContent =
+        lang === 'id'
+          ? 'Muhammad Andi Alfiansyah — Tech Lead & Full-Stack Developer'
+          : 'Muhammad Andi Alfiansyah — Tech Lead & Full-Stack Developer';
+    }
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.setLang || 'en'));
+  });
+  applyLang(document.documentElement.dataset.lang || 'en');
+</script>

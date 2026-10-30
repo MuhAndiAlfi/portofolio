@@ -1,0 +1,33 @@
+---
+import { copy, profile } from '../data/content';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line/80 py-10">
+  <div class="container-x flex flex-col items-start justify-between gap-4 text-xs text-slate-500 sm:flex-row sm:items-center">
+    <div class="space-y-1">
+      <p class="font-medium text-slate-300">{profile.name}</p>
+      <p>
+        © {year}
+        <span class="i18n-en">{copy.en.footer.rights}</span>
+        <span class="i18n-id">{copy.id.footer.rights}</span>
+      </p>
+    </div>
+    <div class="flex items-center gap-4">
+      <p>
+        <span class="i18n-en">{copy.en.footer.built}</span>
+        <span class="i18n-id">{copy.id.footer.built}</span>
+      </p>
+      <a
+        href="#top"
+        class="grid h-8 w-8 place-items-center rounded-lg border border-line text-slate-400 transition-colors hover:border-blue-500/50 hover:text-white"
+        aria-label="Back to top"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 19V5m0 0-6 6m6-6 6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
