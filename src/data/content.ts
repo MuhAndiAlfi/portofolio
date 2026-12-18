@@ -12,15 +12,15 @@ export const profile = {
 
 export const stackPool = {
   languages: [
-    'C#', 'ASP.NET MVC', '.NET 8', '.NET Framework', '.NET Core', 'PHP',
+    'C#', 'ASP.NET MVC', '.NET 10', '.NET 8', '.NET Framework', '.NET Core', 'PHP',
     'JavaScript', 'TypeScript', 'Laravel', 'Laravel Lumen', 'CodeIgniter',
     'NestJS', 'Node.js', 'Vue.js', 'React.js', 'Ruby on Rails', 'REST API',
   ],
   databases: ['SQL Server', 'MySQL', 'PostgreSQL'],
-  tools: ['Entity Framework', 'EF Core', 'Git', 'Swagger', 'ClosedXML', 'Visual Studio', 'VS Code'],
-  practices: ['Agile Collaboration', 'Database Query Optimization', 'Excel Import/Export'],
+  tools: ['Entity Framework', 'EF Core', 'Git', 'Swagger', 'ClosedXML', 'xUnit', 'Playwright', 'Visual Studio', 'VS Code'],
+  practices: ['Agile Collaboration', 'Database Query Optimization', 'Excel Import/Export', 'Unit & E2E Testing', 'FRD & UAT Documentation'],
   domains: [
-    'Parts Distribution & Logistics', 'Manufacturing Systems', 'HRIS',
+    'Parts Distribution & Logistics', 'Inventory Management', 'Manufacturing Systems', 'HRIS',
     'Ticketing & Access Control', 'Production Planning',
   ],
 };
@@ -110,7 +110,7 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       title: 'Muhammad Andi Alfiansyah — Tech Lead & Full-Stack Developer',
       description:
-        'Tech Lead and Full-Stack Developer in Bandung with 7+ years of experience building enterprise web applications: ticketing, access control, and production planning systems.',
+        'Tech Lead and Full-Stack Developer in Bandung with 7+ years of experience building enterprise web applications: ticketing, access control, inventory adjustment, and production planning systems.',
     },
     nav: { about: 'About', projects: 'Projects', experience: 'Experience', skills: 'Skills', contact: 'Contact', cv: 'Download CV' },
     hero: {
@@ -133,7 +133,7 @@ export const copy: Record<Lang, Copy> = {
       title: 'Enterprise software, built to be maintained',
       paragraphs: [
         "I'm a full-stack developer based in Bandung, Indonesia, with 7+ years of experience building and maintaining enterprise web applications. My work sits mostly on the back end — C#, ASP.NET MVC, .NET 8, Laravel, and Node.js — with enough front-end experience in React.js and Vue.js to ship complete features.",
-        'Today I work on internal portals for manufacturing and parts distribution clients: the ticketing and role-based access modules of the K-Pintar parts portal for PT Komatsu Marketing Support Indonesia, and the production planning module of IPPS for PT Komatsu Undercarriage Indonesia.',
+        'Today I work on internal portals for manufacturing and parts distribution clients: the ticketing and role-based access modules of the K-Pintar parts portal and the new Inventory Adjustment module for PT Komatsu Marketing Support Indonesia, and the production planning module of IPPS for PT Komatsu Undercarriage Indonesia.',
         'I enjoy turning messy business processes into software that people actually use — clean database structures, predictable APIs, and screens that make the next person\'s job easier.',
       ],
       facts: [
@@ -146,7 +146,7 @@ export const copy: Record<Lang, Copy> = {
     projects: {
       kicker: 'Selected work',
       title: 'Projects I have shipped',
-      intro: 'A closer look at the four enterprise systems I have built — described at module level.',
+      intro: 'A closer look at the five enterprise systems I have built — described at module level.',
       roleLabel: 'Role',
       clientLabel: 'Client',
       employerLabel: 'Employer',
@@ -166,6 +166,7 @@ export const copy: Record<Lang, Copy> = {
             'Ticketing module: ticket creation, assignment, and forwarding, plus problem category and problem type master data.',
             'KMSI/KUI ticket grouping for Superadmin, including access guards, email notifications, and document handling.',
             'Module and role-based access control: menus, sub-menus, roles, and per-user access.',
+            'Ticket flow across HO KMSI, HO KUI, and subsidiaries: forwarding, site feedback, and email routing by problem type, plus a mobile layout for the ticket list.',
             'Back-end features and database changes with ASP.NET MVC, Entity Framework, and SQL Server, including migrations and data fixes.',
           ],
           stack: ['ASP.NET MVC', 'C#', 'Entity Framework', 'SQL Server', 'JavaScript', 'jQuery'],
@@ -182,8 +183,28 @@ export const copy: Record<Lang, Copy> = {
             'Production planning module end to end: .NET 8 REST APIs with EF Core and SQL Server, plus the front-end screens that consume them.',
             'Planning revisions: shift capacity, holiday-aware planning cells, shared machine load axis, and actual machine names.',
             'In-house work center and read-only production summary per customer and per part.',
+            'Planning engine rules: partial scheduling when purchased material runs short, locked cells that stay locked when moved, and overtime added by planners after the plan.',
+            'Aftermarket OS/PO value calculation, user sync with activity logging, and fixes from the FRD test report, verified with a Playwright end-to-end suite on its own test database.',
+            'FRD kept in line with the code, plus UAT test cases for the planning flow.',
           ],
-          stack: ['.NET 8', 'EF Core', 'SQL Server', 'REST API', 'Swagger', 'ClosedXML'],
+          stack: ['.NET 8', 'EF Core', 'SQL Server', 'React', 'TypeScript', 'Tailwind CSS', 'Playwright', 'ClosedXML'],
+        },
+        {
+          name: 'Inventory Adjustment',
+          tagline: 'Stock Adjustment & Approval Module (KMSI)',
+          client: 'PT Komatsu Marketing Support Indonesia',
+          role: 'Full-Stack Developer',
+          period: 'Nov 2026 — Present',
+          icon: 'IA',
+          accent: 'from-emerald-300 to-green-600',
+          highlights: [
+            'Built from the FRD up: a standalone .NET 10 microservice with EF Core and SQL Server, plus the module screens inside the K-Pintar portal.',
+            'Normal, Reman, and Claim requests, entered by hand or uploaded from Excel, with per-file and per-row validation and a downloadable error list.',
+            'Two-layer approval (Related Manager, then Inventory Manager) with bulk approve, required rejection reasons, cancel by requester, and per-item final status: Done, Partially Done, or Not Processed.',
+            'Atomic monthly reference numbers, server-side data access for six roles, and Excel/PDF audit reports with a verification code, generated once at final status; bulk ZIP download of up to 100 requests.',
+            'Dashboard with charts and logs, approval setting and PIC assignment masters, covered by xUnit unit tests and Playwright end-to-end tests of the full request cycle.',
+          ],
+          stack: ['.NET 10', 'EF Core', 'SQL Server', 'ASP.NET MVC', 'jQuery', 'Select2', 'JWT', 'xUnit', 'Playwright'],
         },
         {
           name: 'Defect Quick Feedback',
@@ -234,9 +255,10 @@ export const copy: Record<Lang, Copy> = {
           type: 'Contract',
           bullets: [
             'Develop ticketing and role-based access control modules for the K-Pintar parts portal (PT Komatsu Marketing Support Indonesia).',
-            'Build production planning APIs for IPPS (PT Komatsu Undercarriage Indonesia) using .NET 8 and EF Core.',
+            'Build the Inventory Adjustment module for K-Pintar: a .NET 10 microservice with two-layer approval, Excel upload, and audit reports.',
+            'Build production planning APIs and screens for IPPS (PT Komatsu Undercarriage Indonesia) using .NET 8, EF Core, and React.',
           ],
-          tags: ['ASP.NET MVC', '.NET 8', 'SQL Server'],
+          tags: ['ASP.NET MVC', '.NET 10', '.NET 8', 'SQL Server'],
         },
         {
           role: 'Full-Stack Developer',
@@ -361,7 +383,7 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       title: 'Muhammad Andi Alfiansyah — Tech Lead & Full-Stack Developer',
       description:
-        'Tech Lead dan Full-Stack Developer di Bandung dengan pengalaman 7+ tahun membangun aplikasi web enterprise: ticketing, access control, dan production planning.',
+        'Tech Lead dan Full-Stack Developer di Bandung dengan pengalaman 7+ tahun membangun aplikasi web enterprise: ticketing, access control, inventory adjustment, dan production planning.',
     },
     nav: { about: 'Tentang', projects: 'Projek', experience: 'Pengalaman', skills: 'Skill', contact: 'Kontak', cv: 'Unduh CV' },
     hero: {
@@ -384,7 +406,7 @@ export const copy: Record<Lang, Copy> = {
       title: 'Enterprise software, built to be maintained',
       paragraphs: [
         'Saya full-stack developer yang berbasis di Bandung dengan pengalaman 7+ tahun membangun dan merawat aplikasi web enterprise. Pekerjaan saya sebagian besar di sisi back end — C#, ASP.NET MVC, .NET 8, Laravel, dan Node.js — dengan pengalaman front end di React.js dan Vue.js yang cukup untuk mengirim fitur secara utuh.',
-        'Saat ini saya mengerjakan portal internal untuk klien manufaktur dan distribusi part: modul ticketing dan role-based access di portal K-Pintar untuk PT Komatsu Marketing Support Indonesia, serta modul production planning di IPPS untuk PT Komatsu Undercarriage Indonesia.',
+        'Saat ini saya mengerjakan portal internal untuk klien manufaktur dan distribusi part: modul ticketing dan role-based access di portal K-Pintar serta modul baru Inventory Adjustment untuk PT Komatsu Marketing Support Indonesia, dan modul production planning di IPPS untuk PT Komatsu Undercarriage Indonesia.',
         'Saya suka mengubah proses bisnis yang berantakan menjadi software yang benar-benar dipakai — struktur database yang rapi, API yang mudah diprediksi, dan tampilan yang memudahkan pekerjaan orang berikutnya.',
       ],
       facts: [
@@ -397,7 +419,7 @@ export const copy: Record<Lang, Copy> = {
     projects: {
       kicker: 'Projek pilihan',
       title: 'Yang pernah saya bangun',
-      intro: 'Empat sistem enterprise yang pernah saya bangun, dijelaskan pada level modul.',
+      intro: 'Lima sistem enterprise yang pernah saya bangun, dijelaskan pada level modul.',
       roleLabel: 'Peran',
       clientLabel: 'Klien',
       employerLabel: 'Perusahaan',
@@ -417,6 +439,7 @@ export const copy: Record<Lang, Copy> = {
             'Modul ticketing: pembuatan, assignment, dan forward tiket, plus master problem category dan problem type.',
             'Grouping tiket KMSI/KUI untuk Superadmin, termasuk access guard, notifikasi email, dan pengelolaan dokumen.',
             'Module dan role-based access control: menu, sub-menu, role, dan akses per user.',
+            'Alur tiket antara HO KMSI, HO KUI, dan subsidiary: forward, feedback ke site, dan routing email sesuai problem type, plus tampilan mobile untuk daftar tiket.',
             'Fitur back end dan perubahan database dengan ASP.NET MVC, Entity Framework, dan SQL Server, termasuk migration dan data fix.',
           ],
           stack: ['ASP.NET MVC', 'C#', 'Entity Framework', 'SQL Server', 'JavaScript', 'jQuery'],
@@ -433,8 +456,28 @@ export const copy: Record<Lang, Copy> = {
             'Modul production planning end to end: REST API .NET 8 dengan EF Core dan SQL Server, plus tampilan front end yang memakainya.',
             'Revisi planning: shift capacity, cell planning yang sadar hari libur, shared machine load axis, dan nama mesin aktual.',
             'In-house work center dan summary produksi read-only per customer dan per part.',
+            'Aturan engine planning: penjadwalan sebagian saat material beli kurang, sel terkunci yang tetap terkunci saat dipindah, dan overtime yang ditambahkan planner setelah plan jadi.',
+            'Perhitungan nilai OS/PO Aftermarket, sync user dengan log activity, dan perbaikan dari FRD test report, diverifikasi dengan suite end-to-end Playwright di database uji tersendiri.',
+            'FRD diselaraskan dengan kode, plus test case UAT untuk alur planning.',
           ],
-          stack: ['.NET 8', 'EF Core', 'SQL Server', 'REST API', 'Swagger', 'ClosedXML'],
+          stack: ['.NET 8', 'EF Core', 'SQL Server', 'React', 'TypeScript', 'Tailwind CSS', 'Playwright', 'ClosedXML'],
+        },
+        {
+          name: 'Inventory Adjustment',
+          tagline: 'Modul Penyesuaian Stok & Approval (KMSI)',
+          client: 'PT Komatsu Marketing Support Indonesia',
+          role: 'Full-Stack Developer',
+          period: 'Nov 2026 — Sekarang',
+          icon: 'IA',
+          accent: 'from-emerald-300 to-green-600',
+          highlights: [
+            'Dibangun dari FRD: microservice .NET 10 tersendiri dengan EF Core dan SQL Server, plus tampilan modul di dalam portal K-Pintar.',
+            'Request tipe Normal, Reman, dan Claim, diisi manual atau upload Excel, dengan validasi per file dan per baris serta unduhan daftar error.',
+            'Approval dua layer (Related Manager lalu Inventory Manager) dengan bulk approve, alasan penolakan wajib, cancel oleh requester, dan status akhir per item: Done, Partially Done, atau Not Processed.',
+            'Nomor referensi bulanan yang atomik, pembatasan data di server untuk enam role, dan laporan audit Excel/PDF berkode verifikasi yang dibuat sekali saat status akhir; unduhan ZIP massal hingga 100 request.',
+            'Dashboard dengan grafik dan log, master approval setting dan assign PIC, diuji dengan unit test xUnit dan test end-to-end Playwright untuk siklus request penuh.',
+          ],
+          stack: ['.NET 10', 'EF Core', 'SQL Server', 'ASP.NET MVC', 'jQuery', 'Select2', 'JWT', 'xUnit', 'Playwright'],
         },
         {
           name: 'Defect Quick Feedback',
@@ -485,9 +528,10 @@ export const copy: Record<Lang, Copy> = {
           type: 'Kontrak',
           bullets: [
             'Mengembangkan modul ticketing dan role-based access control untuk portal K-Pintar (PT Komatsu Marketing Support Indonesia).',
-            'Membangun API production planning untuk IPPS (PT Komatsu Undercarriage Indonesia) dengan .NET 8 dan EF Core.',
+            'Membangun modul Inventory Adjustment untuk K-Pintar: microservice .NET 10 dengan approval dua layer, upload Excel, dan laporan audit.',
+            'Membangun API dan tampilan production planning untuk IPPS (PT Komatsu Undercarriage Indonesia) dengan .NET 8, EF Core, dan React.',
           ],
-          tags: ['ASP.NET MVC', '.NET 8', 'SQL Server'],
+          tags: ['ASP.NET MVC', '.NET 10', '.NET 8', 'SQL Server'],
         },
         {
           role: 'Full-Stack Developer',
