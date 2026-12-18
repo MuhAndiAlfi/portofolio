@@ -248,7 +248,7 @@ export const copy: Record<Lang, Copy> = {
       present: 'Present',
       items: [
         {
-          role: 'Tech Lead',
+          role: 'Tech Lead | Full-Stack Developer',
           company: 'PT Pilar Timur Teknologi (Digital Oasis)',
           location: 'Bandung',
           period: 'Aug 2026 — Present',
@@ -521,7 +521,7 @@ export const copy: Record<Lang, Copy> = {
       present: 'Sekarang',
       items: [
         {
-          role: 'Tech Lead',
+          role: 'Tech Lead | Full-Stack Developer',
           company: 'PT Pilar Timur Teknologi (Digital Oasis)',
           location: 'Bandung',
           period: 'Agu 2026 — Sekarang',

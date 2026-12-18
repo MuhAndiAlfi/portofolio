@@ -178,6 +178,44 @@ html[data-lang="id"] .i18n-en {
   transform: translateY(-1px);
 }
 
+/* ---------- accordion (project highlights) ---------- */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+.accordion > summary {
+  list-style: none;
+}
+
+.accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-arrow {
+  transition: transform 0.25s ease;
+}
+
+.accordion[open] .accordion-arrow {
+  transform: rotate(180deg);
+}
+
+.accordion::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+}
+
+.accordion[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion::details-content,
+  .accordion-arrow {
+    transition: none;
+  }
+}
+
 /* ---------- backgrounds ---------- */
 .grid-bg {
   position: fixed;
